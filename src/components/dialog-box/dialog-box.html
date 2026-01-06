@@ -1,0 +1,45 @@
+<!-- Trigger Button -->
+<storybook-button
+  variant="danger"
+  (click)="openDialog()"
+>
+  Delete
+</storybook-button>
+
+<!-- Dialog -->
+@if (isOpen) {
+  <div class="dialog-backdrop">
+    <div class="dialog">
+
+      <!-- HEADER -->
+      <div class="dialog-header">
+        <h3 class="dialog-title">Delete Item</h3>
+      </div>
+
+      <!-- BODY -->
+      <div class="dialog-body">
+        <p class="dialog-message">
+          Are you sure you want to delete something? This action is permanent.
+        </p>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="dialog-footer">
+        <storybook-button
+          variant="secondary"
+          (click)="closeDialog()"
+        >
+          Cancel
+        </storybook-button>
+
+        <storybook-button
+          variant="danger"
+          (click)="confirmDelete()"
+        >
+          Delete
+        </storybook-button>
+      </div>
+
+    </div>
+  </div>
+}
